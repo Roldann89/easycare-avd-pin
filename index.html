@@ -523,7 +523,7 @@
           <div>
             <div class="sec-lbl violet">Uso de IA · Codex y Gemini</div>
             <ul class="min-list violet">
-              <li><strong>Función:</strong> esqueleto de scripts combinatorios y adaptación a k6.</li>
+              <li><strong>Función:</strong> scripts combinatorios, k6, revisión de memoria y maquetación.</li>
               <li><strong>Prompt tipo:</strong> <em>«combina cambios horarios de Madrid, frecuencias y longitudes límite frente al esquema»</em>.</li>
               <li><strong>Problemas detectados:</strong> fallos de entorno en PowerShell y necesidad de validar cada supuesto en BD real.</li>
             </ul>
@@ -629,7 +629,7 @@
 
     <!-- 7 · DEFECTO RF3-01 DE PRINCIPIO A FIN -->
     <section class="slide" data-ov="Defecto RF3-01 de principio a fin"
-      data-notes="PONENTE 3 (1 min 45 s): Contar el error real de principio a fin tal como pide la guía: el generador detecta discrepancias, probamos los valores exactos 255 y 256 contra PostgreSQL para confirmar que el fallo es de la app y no del test, explicamos el bloqueo real de la cola offline y la solución en 3 pasos.">
+      data-notes="PONENTE 3 (1 min 45 s): Contar el error real de principio a fin tal como pide la guía: el generador detecta discrepancias, probamos los valores exactos 255 y 256 contra PostgreSQL para confirmar que el fallo es de la app y no del test, explicamos el riesgo de bloqueo en la cola offline y la solución propuesta.">
       <div class="head">
         <div class="kicker">06 · Error real de principio a fin</div>
         <h2 class="title">Defecto RF3-01: un carácter extra bloquea la sincronización</h2>
@@ -664,11 +664,11 @@
 
         <div class="cols-2">
           <div>
-            <div class="sec-lbl danger">Impacto en domicilio</div>
-            <p class="sec-p">Al recibir HTTP 500, la app reintenta en bucle como si faltara red y <strong>bloquea las tomas posteriores</strong>.</p>
+            <div class="sec-lbl danger">Riesgo en domicilio</div>
+            <p class="sec-p">Al recibir HTTP 500, la app reintenta en bucle como si faltara red y <strong>puede bloquear tomas posteriores</strong>.</p>
           </div>
           <div>
-            <div class="sec-lbl ok">Solución</div>
+            <div class="sec-lbl ok">Solución propuesta</div>
             <p class="sec-p">Alinear el límite móvil con PostgreSQL (descontando prefijo), validar antes de guardar y fijar test en 255/256.</p>
           </div>
         </div>
@@ -700,7 +700,7 @@
           <div>
             <div class="sec-lbl danger">1B · Colisiones</div>
             <div class="sec-h" style="font-size:18px;">5 × 20 concurrentes</div>
-            <p style="font-size:14px; color:var(--ink-2); line-height:1.45;">Dos cuidadores a la vez.<br/><strong>Esperado:</strong> 5 OK + 95 HTTP 409.</p>
+            <p style="font-size:14px; color:var(--ink-2); line-height:1.45;">Cuidador y mayor a la vez.<br/><strong>Esperado:</strong> 5 OK + 95 HTTP 409.</p>
           </div>
           <div>
             <div class="sec-lbl deep">2 · Envíos</div>
@@ -856,8 +856,8 @@
             <div style="font-size:13px; color:var(--ink-2); margin-top:4px;">peticiones · 0 % 5xx</div>
           </div>
           <div>
-            <div style="font-family:Georgia,serif; font-size:32px; color:var(--blue); font-weight:700;">&le; 101,5 ms</div>
-            <div style="font-size:13px; color:var(--ink-2); margin-top:4px;">p95 medio (5× bajo límite)</div>
+            <div style="font-family:Georgia,serif; font-size:32px; color:var(--blue); font-weight:700;">&le; 109 ms</div>
+            <div style="font-size:13px; color:var(--ink-2); margin-top:4px;">p95 máx. frente a 500 ms</div>
           </div>
           <div>
             <div style="font-family:Georgia,serif; font-size:32px; color:var(--violet); font-weight:700;">93,3 %</div>
@@ -895,7 +895,7 @@
     <details><summary>1. ¿Por qué 112 tomas en k6?</summary><p>2 calentamiento + 5 (1A) + 5 (1B) + 100 (Esc. 2) = 112 tomas exactas en las 5 pasadas, con 0 duplicados.</p></details>
     <details><summary>2. ¿Por qué 1A (~101 ms) tarda más que 1B (~49 ms)?</summary><p>En 1A los 20 envíos recorren la ruta completa de idempotencia (HTTP 200); en 1B el servidor rechaza rápido 19 de 20 con HTTP 409.</p></details>
     <details><summary>3. ¿Por qué RNF1 es no funcional?</summary><p>Mide calidad de servicio bajo concurrencia (latencia p95 &le; 500 ms y 0 % 5xx), no una regla funcional.</p></details>
-    <details><summary>4. ¿Qué papel tuvo la IA?</summary><p>Apoyo puntual en esqueletos de scripts y k6; nosotros definimos criterios, corregimos fallos de entorno, ejecutamos todo y confirmamos RF3-01 en PostgreSQL.</p></details>
+    <details><summary>4. ¿Qué papel tuvo la IA?</summary><p>Apoyo puntual en esqueletos de scripts, k6, revisión de redacción/formato de la memoria y maquetación; nosotros definimos criterios, corregimos fallos de entorno, ejecutamos todo y confirmamos RF3-01 en PostgreSQL.</p></details>
     <details><summary>5. ¿Por qué no se ejecutó ODS 8?</summary><p>No pertenecía al MVP original de PIN; lo añadimos como requisito transversal con su plan de validación diseñado.</p></details>
     <details><summary>6. ¿Por qué no basta la cobertura?</summary><p>Indica qué código se ejecutó, no si el resultado clínico es correcto; por eso usamos oráculo UTC, consultas a BD y 2.ª sesión.</p></details>
   </div>
